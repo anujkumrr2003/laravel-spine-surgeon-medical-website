@@ -1,0 +1,23 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # public folder ki files direct chalne do
+    RewriteRule ^public/ - [L]
+
+    # CSS / JS / images public folder se serve karo
+    RewriteRule ^assets/(.*)$ public/assets/$1 [L]
+    RewriteRule ^img/(.*)$ public/img/$1 [L]
+    RewriteRule ^favicon\.ico$ public/favicon.ico [L]
+
+    # baaki sab (about, contact, enquiry) Laravel ke index.php par
+    RewriteRule ^index\.php$ - [L]
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# .env ko browser se block karo
+<FilesMatch "^\.(env|git)">
+    Require all denied
+</FilesMatch>
