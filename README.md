@@ -6,7 +6,7 @@ The website provides information about the doctor, spine surgery treatments, med
 
 ## 🌐 Live Website
 
-[Visit Live Website](https://hotpink-grasshopper-173850.hostingersite.com/)
+[Visit Live Website](https://spinesurgeoninjaipur.com)
 
 ## 📌 Project Overview
 
